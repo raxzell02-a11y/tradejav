@@ -1,0 +1,21 @@
+name: JavrockTradeAddon
+version: '${project.version}'
+main: id.my.javrock.fish.trade.JavrockTradeAddon
+api-version: '1.21'
+softdepend: [JavrockFish, PlayerPoints]
+authors: [Javrock]
+description: Addon trade Villager kustom via config.yml, tukar Mutiara ke Umpan, Blast 3x3 Pickaxe (durasi minimal 4 hari + auto-destroy & trade cooldown), dan PlayerPoints ikan langka
+
+commands:
+  jtrade:
+    description: Buka NPC trade kustom atau reload konfigurasi trade
+    usage: /<command> [open|reload]
+    permission: javrocktrade.use
+
+permissions:
+  javrocktrade.use:
+    description: Mengizinkan membuka menu trade kustom
+    default: true
+  javrocktrade.admin:
+    description: Mengizinkan reload konfigurasi trade kustom
+    default: op

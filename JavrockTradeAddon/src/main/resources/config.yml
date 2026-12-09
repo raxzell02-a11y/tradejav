@@ -1,0 +1,115 @@
+# Konfigurasi Trade Villager Kustom, Tukar Mutiara ke Umpan, Blast 3x3 Pickaxe (Durasi & Trade Cooldown) & 3 Ikan Terlangka
+# Semua bagian di bawah ini bisa diubah langsung lewat config.yml
+
+npc:
+  title: "<gradient:#00F5D4:#7B2CBF>ᴘᴀɴᴅᴀɪ ᴘᴀɴᴄɪɴɢ ᴊᴀᴠʀᴏᴄᴋ</gradient>"
+  max-uses: 9999
+
+# 1. Tukar Mutiara Arus menjadi Umpan
+mutiara-to-bait:
+  enabled: true
+  mutiara-amount: 2
+  bait-amount: 10
+  bait-material: COD
+  bait-name: "<gradient:#00F5D4:#00BBF9>ᴜᴍᴘᴀɴ ᴘᴀɴᴄɪɴɢ ᴊᴀᴠʀᴏᴄᴋ</gradient>"
+  bait-lore:
+    - "<gray>ᴜᴍᴘᴀɴ ᴋʜᴜꜱᴜꜱ ᴢᴏɴᴀ ᴍᴀɴᴄɪɴɢ</gray>"
+    - "<dark_gray>ᴛᴀʀᴜʜ ᴅɪ ɪɴᴠᴇɴᴛᴏʀʏ ᴀᴛᴀᴜ ᴏꜰꜰʜᴀɴᴅ</dark_gray>"
+
+# 2. 3 Ikan Terlangka Baru (2 untuk PlayerPoints saat dijual, 1 paling sulit untuk trade Blast 3x3 Pickaxe)
+ultra-rare-fish:
+  ikan_naga_samudra:
+    name: "<gradient:#00F5D4:#005BEA>ɪᴋᴀɴ ɴᴀɢᴀ ꜱᴀᴍᴜᴅʀᴀ</gradient>"
+    tier: "T7"
+    material: TROPICAL_FISH
+    weight: 0.35
+    min-rod-tier: 4
+    player-points: 50
+    lore:
+      - "<dark_purple>ɪᴋᴀɴ ᴛᴇʀʟᴀɴɢᴋᴀ • ᴛɪᴇʀ ᴛ7</dark_purple>"
+      - "<aqua>ᴊᴜᴀʟ ᴜɴᴛᴜᴋ ᴍᴇɴᴅᴀᴘᴀᴛᴋᴀɴ +50 ᴘʟᴀʏᴇʀᴘᴏɪɴᴛꜱ</aqua>"
+
+  ikan_phoenix_laut:
+    name: "<gradient:#FF512F:#F09819>ɪᴋᴀɴ ᴘʜᴏᴇɴɪx ʟᴀᴜᴛ</gradient>"
+    tier: "T7"
+    material: SALMON
+    weight: 0.25
+    min-rod-tier: 4
+    player-points: 100
+    lore:
+      - "<dark_purple>ɪᴋᴀɴ ᴛᴇʀʟᴀɴɢᴋᴀ • ᴛɪᴇʀ ᴛ7</dark_purple>"
+      - "<aqua>ᴊᴜᴀʟ ᴜɴᴛᴜᴋ ᴍᴇɴᴅᴀᴘᴀᴛᴋᴀɴ +100 ᴘʟᴀʏᴇʀᴘᴏɪɴᴛꜱ</aqua>"
+
+  ikan_kaisar_jurang:
+    name: "<gradient:#8E2DE2:#FF512F>ɪᴋᴀɴ ᴋᴀɪꜱᴀʀ ᴊᴜʀᴀɴɢ</gradient>"
+    tier: "T8"
+    material: PUFFERFISH
+    weight: 0.10
+    min-rod-tier: 4
+    lore:
+      - "<light_purple>ɪᴋᴀɴ ᴘᴀʟɪɴɢ ꜱᴜʟɪᴛ • ᴛɪᴇʀ ᴛ8</dark_purple>"
+      - "<gold>ᴛᴜᴋᴀʀᴋᴀɴ ᴅɪ ᴛʀᴀᴅᴇ ᴜɴᴛᴜᴋ ʙʟᴀꜱᴛ 3x3 ᴘɪᴄᴋᴀxᴇ</gold>"
+
+# 3. Item Reward Blast 3x3 Pickaxe (Durasi aktif minimal 4 hari -> otomatis hancur saat waktu habis + cooldown trade)
+blast-pickaxe:
+  material: NETHERITE_PICKAXE
+  amount: 1
+  name: "<gradient:#FF512F:#FFC837><bold>ʙʟᴀꜱᴛ 3x3 ᴘɪᴄᴋᴀxᴇ</bold></gradient>"
+  unbreakable: true
+  blast-radius: 1
+  # Durasi aktif item sebelum otomatis hancur/destroy (dalam detik; minimal 345600 detik = 4 hari)
+  duration-seconds: 345600
+  # Cooldown pemain sebelum bisa menukar Blast 3x3 Pickaxe lagi di trade (dalam detik; default 345600 = 4 hari, 0 = tanpa cooldown trade)
+  trade-cooldown-seconds: 345600
+  # Interval pengecekan item kadaluarsa di inventory/enderchest pemain (dalam detik)
+  expire-check-interval-seconds: 30
+  lore:
+    - "<gold>ᴇɴᴄʜᴀɴᴛ: ʙʟᴀꜱᴛ 3x3</gold>"
+    - "<gray>ᴍᴇɴɢʜᴀɴᴄᴜʀᴋᴀɴ ᴀʀᴇᴀ 3x3 ʙʟᴏᴋ ꜱᴀᴀᴛ ᴍᴇɴᴀᴍʙᴀɴɢ</gray>"
+    - "<yellow>ᴅᴜʀᴀꜱɪ ᴀᴋᴛɪꜰ: 4 ʜᴀʀɪ (ᴏᴛᴏᴍᴀᴛɪꜱ ʜᴀɴᴄᴜʀ ꜱᴀᴀᴛ ʜᴀʙɪꜱ)</yellow>"
+    - "<dark_gray>ᴊᴀᴠʀᴏᴄᴋ ꜱᴍᴘ</dark_gray>"
+  # Ingredient utama untuk trade Blast 3x3 Pickaxe
+  ingredient-1:
+    type: "ULTRA_RARE_FISH"
+    fish-key: "ikan_kaisar_jurang"
+    amount: 1
+  # Ingredient kedua (opsional, biarkan NONE jika hanya 1 bahan)
+  ingredient-2:
+    type: "MUTIARA_ARUS"
+    amount: 32
+
+# 4. Daftar Trade Villager Kustom Bebas (bisa tambah sebanyak apa pun di bawah list ini)
+custom-trades:
+  - enabled: true
+    max-uses: 9999
+    ingredient-1:
+      type: "MUTIARA_ARUS"
+      fish-key: ""
+      material: "DIAMOND"
+      name: ""
+      amount: 10
+    ingredient-2:
+      type: "NONE"
+      fish-key: ""
+      material: "GOLD_INGOT"
+      name: ""
+      amount: 1
+    result:
+      type: "MATERIAL"
+      material: "ENCHANTED_GOLDEN_APPLE"
+      name: "<gradient:#FFD200:#F7971E>ᴀᴘᴇʟ ᴇᴍᴀꜱ ᴊᴀᴠʀᴏᴄᴋ</gradient>"
+      lore:
+        - "<gray>ʜᴀꜱɪʟ ᴛᴜᴋᴀʀ ᴍᴜᴛɪᴀʀᴀ ᴀʀᴜꜱ</gray>"
+      amount: 1
+      enchanted-glow: true
+
+messages:
+  prefix: "<gradient:#00F5D4:#7B2CBF><bold>ᴊᴀᴠʀᴏᴄᴋᴛʀᴀᴅᴇ</bold></gradient> <dark_gray>»</dark_gray> "
+  sold-points: "<green>Kamu menjual <white>%fish%</white> dan mendapatkan <aqua>+%points% PlayerPoints</aqua>!</green>"
+  no-playerpoints: "<red>Plugin PlayerPoints tidak terdeteksi di server.</red>"
+  blast-obtained: "<green>Kamu mendapatkan <gold>Blast 3x3 Pickaxe</gold>! Masa aktif: <yellow>%duration%</yellow> sebelum otomatis hancur.</green>"
+  blast-expired: "<red>Masa aktif <gold>Blast 3x3 Pickaxe</gold> kamu telah habis dan item tersebut hancur otomatis!</red>"
+  blast-trade-cooldown: "<red>Trade <gold>Blast 3x3 Pickaxe</gold> sedang cooldown! Tunggu <yellow>%remaining%</yellow> lagi.</red>"
+  reloaded: "<green>Konfigurasi JavrockTradeAddon berhasil dimuat ulang.</green>"
+  no-permission: "<red>Kamu tidak memiliki izin untuk perintah ini.</red>"
+  player-only: "<red>Perintah ini hanya bisa digunakan oleh pemain.</red>"
